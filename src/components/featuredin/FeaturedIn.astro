@@ -1,0 +1,96 @@
+---
+import { featuredArticles } from "../../data/articles";
+import ArticleCard from "./ArticleCard.astro";
+import SocialCoverage from "./SocialCoverage.astro";
+---
+
+<section
+  id="featured-in"
+  class="relative overflow-hidden bg-slate-950 py-24"
+>
+  <!-- Background Glow -->
+  <div class="absolute inset-0 -z-10">
+    <div
+      class="absolute left-1/2 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-blue-500/10 blur-[120px]"
+    ></div>
+  </div>
+
+  <div class="mx-auto max-w-7xl px-6">
+
+    <!-- Section Badge -->
+    <div class="text-center">
+      <span
+        class="inline-flex items-center rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-1 text-sm font-medium tracking-wide text-blue-400"
+      >
+        📰 Featured In
+      </span>
+
+      <!-- Heading -->
+      <h2 class="mt-6 text-4xl font-bold tracking-tight text-white md:text-5xl">
+        My Cybersecurity Journey Featured by Leading Media Outlets
+      </h2>
+
+      <!-- Description -->
+      <p class="mx-auto mt-6 max-w-4xl text-lg leading-8 text-slate-400">
+        My journey—from becoming the first cybersecurity researcher from Gujar
+        Khan and my hometown, Ghungrilla, to earning national and international
+        recognition through responsible vulnerability disclosure—has been
+        featured by some of Pakistan's leading media outlets. These publications
+        highlight my cybersecurity research, ethical hacking journey, and
+        recognitions, including NASA's Letter of Recognition and PKCERT
+        acknowledgement.
+      </p>
+    </div>
+
+    <!-- Divider -->
+    <div
+      class="my-20 h-px w-full bg-gradient-to-r from-transparent via-slate-700 to-transparent"
+    ></div>
+
+    <!-- Articles Heading -->
+    <div class="mb-12">
+      <span
+        class="rounded-full border border-slate-700 px-3 py-1 text-sm text-slate-400"
+      >
+        Articles
+      </span>
+
+      <h3 class="mt-5 text-3xl font-bold text-white">
+        Featured Articles
+      </h3>
+
+      <p class="mt-4 max-w-3xl text-slate-400">
+        Read articles published by Pakistan's leading technology and news
+        organizations covering my cybersecurity journey, responsible
+        vulnerability disclosures, and international recognitions.
+      </p>
+    </div>
+
+    <!-- Article Cards -->
+    <div class="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+
+      {
+        featuredArticles.map((article, index) => (
+          <div
+            data-aos="fade-up"
+            data-aos-delay={index * 200}
+          >
+            <ArticleCard
+              publication={article.publication}
+              headline={article.headline}
+              description={article.description}
+              image={article.image}
+              date={article.date}
+              url={article.url}
+            />
+          </div>
+        ))
+      }
+
+    </div>
+
+    <!-- Social Media Coverage -->
+    <SocialCoverage />
+
+  </div>
+</section>

@@ -14,16 +14,16 @@ export const hallOfFame = {
       hallOfFameLink:
         "https://bugcrowd.com/engagements/nasa-vdp/hall_of_fames",
       letterLink:
-        "https://media.licdn.com/dms/image/v2/D4D2DAQHUPWCg3uIC7w/profile-treasury-document-images_1280/B4DZ9ChwlPIEAk-/1/1783527574921?e=1784160000&v=beta&t=dSTkJsGPIkf0gVpvbFlWOBzXxISSpSX8eJSJI_6QIpE",
+        "https://drive.google.com/file/d/1eUjSCC0uYef3kFmXAn3f1dlBxTkZk3VC/view?usp=sharing",
     },
 
     {
       company: "Microsoft",
-      date: "2025",
+      date: "2026",
       image: "/assets/halloffame/microsoft.png",
       description:
-        "Recognized by Microsoft for responsible vulnerability disclosure.",
-      hallOfFameLink: "https://sardaranonymous.github.io/",
+        "Recognized by Microsoft in Special Mentions for responsible vulnerability disclosure.",
+      hallOfFameLink: "https://msrc.microsoft.com/special-mention",
     },
 
     {
@@ -87,9 +87,45 @@ export const hallOfFame = {
       image: "/assets/halloffame/pkcert.png",
       description:
         "Recognized by Pakistan's National CERT for responsibly reporting a high-severity security vulnerability.",
-      hallOfFameLink: "",
+      hallOfFameLink: "https://vdp.pkcert.gov.pk/public-dashboard",
       letterLink:
-        "https://media.licdn.com/dms/image/v2/D4D2DAQFR6y5-m7w0zA/profile-treasury-document-images_1280/B4DZ7VblJ8H8Ag-/1/1781697240776?e=1783555200&v=beta&t=3vfaCZzQ-yDEpidP1B8lb9OgwJGW_sezZlaw0GmuZcg",
+        "https://drive.google.com/file/d/1A5aAfF5YuCmo4tkXxY0M6xC4OOSTC7m6/view?usp=sharing",
+    },
+
+    {
+      company: "The Scottish Parliament",
+      date: "2026",
+      image: "/assets/halloffame/scottish-parliament.png",
+      description:
+        "Achieved 🥇#1 position on The Scottish Parliament's HackerOne leaderboard through independent security research and responsible vulnerability disclosure.",
+      hallOfFameLink: "https://hackerone.com/sardaranonymous",
+    },
+
+    {
+      company: "Protectstar Inc",
+      date: "2026",
+      image: "/assets/halloffame/protectstar.png",
+      description:
+        "🏆Officially recognised in the Protectstar Hall of Fame following a responsible security report that prompted a broader security review in their authentication model and contributed to the discovery and remediation of a security weakness there.",
+      hallOfFameLink: "https://www.protectstar.com/en/security",
+    },
+
+    {
+      company: "Silicon Labs",
+      date: "2026",
+      image: "/assets/halloffame/silicon-labs.png",
+      description:
+        "Achieved 🥇#28 position on Silicon Labs HackerOne leaderboard through independent security research and responsible vulnerability disclosure. 🔐 Identified and responsibly reported a High Severity CVE-2023-4528.",
+      hallOfFameLink: "https://hackerone.com/sardaranonymous",
+    },
+
+    {
+      company: "YetOne.Pro",
+      date: "2026",
+      image: "/assets/halloffame/yetone-pro.png",
+      description:
+        "🏆Officially recognised in the YetOne.Pro Security Hall of Fame for responsibly disclosing an Account Authentication & DoS related Vulnerability. ⚡Resolution Time: Fixed in approximately 19 hours.",
+      hallOfFameLink: "https://yetone.pro/legal/security/",
     },
   ],
 };

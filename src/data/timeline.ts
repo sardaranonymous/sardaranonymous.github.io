@@ -42,7 +42,7 @@ export const timeline = [
   },
 
   {
-    year: "2025",
+    year: "2026",
     title: "Microsoft Hall of Fame",
     description:
       "Recognized by Microsoft for responsibly disclosing a security vulnerability through its Vulnerability Disclosure Program.",

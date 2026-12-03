@@ -26,7 +26,7 @@ export const site = {
 
   intigriti: "",
 
-  profileImage: "/images/profile/Every_Website_My_Future_Viral_Picture1.jpg",
+  profileImage: "/images/profile/profile-2026.jpeg",
 
   resume: "/resume.pdf",
 };

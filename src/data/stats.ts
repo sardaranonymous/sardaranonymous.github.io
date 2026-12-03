@@ -1,11 +1,11 @@
 export const stats = [
   {
-    number: "50+",
+    number: "20+",
     title: "Validated Reports",
   },
 
   {
-    number: "6+",
+    number: "11+",
     title: "Hall of Fame",
   },
 

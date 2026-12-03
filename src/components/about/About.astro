@@ -6,6 +6,15 @@ import { timeline } from "../../data/timeline";
 import AboutHighlights from "./AboutHighlights.astro";
 import AboutTimeline from "./AboutTimeline.astro";
 import SpecializationCard from "./SpecializationCard.astro";
+
+const descriptionHtml = about.description
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;")
+  .replace(
+    /\*\*(.+?)\*\*/g,
+    '<strong class="font-semibold text-white">$1</strong>',
+  );
 ---
 
 <section
@@ -36,9 +45,8 @@ import SpecializationCard from "./SpecializationCard.astro";
 
       <p
         class="mt-8 whitespace-pre-line text-lg leading-9 text-zinc-400"
-      >
-        {about.description}
-      </p>
+        set:html={descriptionHtml}
+      ></p>
 
     </div>
 

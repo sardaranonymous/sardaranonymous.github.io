@@ -6,7 +6,7 @@ export const hero = {
   subtitle: "Web Application Penetration Tester",
 
   description:
-    "Independent Security Researcher specializing in Web Application Security, Bug Bounty Hunting, Vulnerability Assessment, and Responsible Vulnerability Disclosure.",
+    "Internationally Recognized Independent Security Researcher specializing in Web Application Security, Bug Bounty Hunting, Vulnerability Assessment, and Responsible Vulnerability Disclosure.",
 
   primaryButton: {
     text: "View Projects",

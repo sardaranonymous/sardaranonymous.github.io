@@ -1,0 +1,80 @@
+---
+interface Props {
+  platform: string;
+  icon: string;
+  title: string;
+  description: string;
+  date: string;
+  url: string;
+}
+
+const {
+  platform,
+  icon,
+  title,
+  description,
+  date,
+  url,
+} = Astro.props;
+---
+
+<a
+  href={url}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="group block h-full overflow-hidden rounded-2xl border border-white/10 bg-slate-900/70 transition-all duration-300 hover:-translate-y-2 hover:border-blue-500/40 hover:shadow-[0_0_35px_rgba(59,130,246,0.25)]"
+>
+  <div class="p-6">
+
+    <!-- Platform -->
+    <div class="flex items-center gap-4">
+
+      <img
+        src={icon}
+        alt={platform}
+        class="h-14 w-14 rounded-xl border border-white/10 bg-white object-contain p-2"
+      />
+
+      <div>
+        <h4 class="text-lg font-semibold text-white">
+          {platform}
+        </h4>
+
+        <p class="text-sm text-slate-400">
+          {description}
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Title -->
+    <h3
+      class="mt-6 text-xl font-bold leading-snug text-white transition group-hover:text-blue-400"
+    >
+      {title}
+    </h3>
+
+    <!-- Button -->
+    <div
+      class="mt-8 inline-flex items-center gap-2 font-medium text-blue-400 transition group-hover:translate-x-1"
+    >
+      View Original Post
+
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-5 w-5"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M9 5l7 7-7 7"
+        />
+      </svg>
+    </div>
+
+  </div>
+</a>

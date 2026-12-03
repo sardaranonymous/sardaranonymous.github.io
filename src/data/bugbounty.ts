@@ -10,7 +10,7 @@ export const bugBounty = {
       label: "Highest Public Bounty",
     },
     {
-      number: "6+",
+      number: "11+",
       label: "Security Programs Recognized",
     },
     {
