@@ -9,13 +9,13 @@ const { platform } = Astro.props;
   <!-- Glow -->
 
   <div
-    class="absolute -inset-1 rounded-2xl bg-blue-500/20 opacity-0 blur-xl transition-all duration-500 group-hover:opacity-100"
+    class="absolute -inset-1 rounded-2xl bg-red-500/40 opacity-0 blur-xl transition-all duration-500 group-hover:opacity-100"
   ></div>
 
   <!-- Card -->
 
   <div
-    class="relative rounded-2xl border border-zinc-800 bg-zinc-900 transition-all duration-300 group-hover:-translate-y-2 group-hover:border-blue-500"
+    class="relative rounded-2xl border border-zinc-800 bg-zinc-900 transition-all duration-300 group-hover:-translate-y-2 group-hover:border-red-400"
   >
 
     <div class="flex items-center gap-5 p-6">
@@ -33,7 +33,7 @@ const { platform } = Astro.props;
       <div class="flex-1">
 
         <h3
-          class="text-xl font-semibold transition-colors duration-300 group-hover:text-blue-400"
+          class="text-xl font-semibold transition-colors duration-300 group-hover:text-red-400"
         >
           {platform.name}
         </h3>
@@ -60,7 +60,7 @@ const { platform } = Astro.props;
         href={platform.url}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-medium transition-all duration-300 hover:scale-105 hover:bg-blue-500"
+        class="inline-flex items-center gap-2 rounded-lg bg-red-600 px-5 py-3 font-medium transition-all duration-300 hover:scale-105 hover:bg-red-500"
       >
 
         {platform.button}
