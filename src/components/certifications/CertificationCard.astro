@@ -1,18 +1,45 @@
 ---
-const { item } = Astro.props;
+import type { Certification } from "../../data/certifications";
+
+interface Props {
+  item: Certification;
+  variant?: "primary" | "secondary";
+}
+
+const { item, variant = "primary" } = Astro.props;
+
+const compact = variant === "secondary";
+
+const cardClass = compact
+  ? "group flex h-full flex-col rounded-xl border border-zinc-800 bg-zinc-900/60 transition-all duration-300 hover:-translate-y-1 hover:border-red-400 hover:shadow-[0_0_24px_rgba(239,68,68,0.45)]"
+  : "group flex h-full flex-col rounded-2xl border border-zinc-800 bg-zinc-900 transition-all duration-300 hover:-translate-y-2 hover:border-red-400 hover:shadow-[0_0_45px_rgba(239,68,68,0.55)]";
+
+const frameClass = compact ? "rounded-t-xl" : "rounded-t-2xl";
+const mediaClass = compact ? "h-28 p-4" : "h-44 p-6";
+const contentClass = compact ? "p-5" : "p-6";
+const titleClass = compact
+  ? "text-base font-semibold leading-6"
+  : "text-xl font-semibold leading-7";
+const issuerClass = compact
+  ? "mt-2 text-sm text-zinc-400"
+  : "mt-2 text-zinc-400";
+const yearClass = compact
+  ? "mt-1 text-xs text-zinc-500"
+  : "mt-1 text-sm text-zinc-500";
+const ctaClass = compact
+  ? "inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-red-600 px-4 py-2 text-sm font-medium transition-all duration-300 hover:scale-105 hover:bg-red-500"
+  : "inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-red-600 px-5 py-2.5 font-medium transition-all duration-300 hover:scale-105 hover:bg-red-500";
 ---
 
-<div
-  class="group rounded-2xl border border-zinc-800 bg-zinc-900 transition-all duration-300 hover:-translate-y-2 hover:border-red-400 hover:shadow-[0_0_45px_rgba(239,68,68,0.55)]"
->
+<div class={cardClass}>
 
   <!-- Certificate Image -->
 
-  <div class="overflow-hidden bg-zinc-950">
+  <div class:list={["overflow-hidden bg-zinc-950", frameClass]}>
 
     <a
       href={item.image}
-      class="glightbox"
+      class="glightbox block"
       data-gallery="certifications"
       data-title={item.title}
       data-description={item.issuer}
@@ -20,66 +47,73 @@ const { item } = Astro.props;
 
       <img
         src={item.image}
-        alt={item.title}
-        class="h-44 w-full cursor-zoom-in object-contain p-6 transition-transform duration-500 group-hover:scale-105"
+        alt={`${item.title} certificate`}
+        loading="lazy"
+        decoding="async"
+        class:list={[
+          "w-full cursor-zoom-in object-contain transition-transform duration-500 group-hover:scale-105",
+          mediaClass,
+        ]}
       />
 
     </a>
 
   </div>
 
-  <!-- Hint -->
-
-  <p class="py-2 text-center text-xs text-zinc-500">
-  
-  </p>
-
   <!-- Content -->
 
-  <div class="p-6 pt-2">
+  <div class:list={["flex flex-1 flex-col", contentClass]}>
 
-    <h3
-      class="text-xl font-semibold transition-colors duration-300 group-hover:text-red-400"
+    <h4
+      class:list={[
+        "font-semibold transition-colors duration-300 group-hover:text-red-400",
+        titleClass,
+      ]}
     >
       {item.title}
-    </h3>
+    </h4>
 
-    <p class="mt-2 text-zinc-400">
+    <p class={issuerClass}>
       {item.issuer}
     </p>
 
-    <p class="mt-1 text-sm text-zinc-500">
+    <p class={yearClass}>
       Issued: {item.year}
     </p>
 
-    {
-      item.verify && (
-        <a
-          href={item.verify}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-6 inline-flex items-center gap-2 rounded-lg bg-red-600 px-5 py-2.5 font-medium transition-all duration-300 hover:scale-105 hover:bg-red-500"
-        >
-          Verify Certificate
+    <div class="mt-auto pt-4">
 
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            stroke-width="2"
+      {
+        item.verify && (
+          <a
+            href={item.verify}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Verify ${item.title} certificate`}
+            class={ctaClass}
           >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M17 7l-10 10M8 7h9v9"
-            />
-          </svg>
+            Verify Certificate
 
-        </a>
-      )
-    }
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M17 7l-10 10M8 7h9v9"
+              />
+            </svg>
+
+          </a>
+        )
+      }
+
+    </div>
 
   </div>
 
